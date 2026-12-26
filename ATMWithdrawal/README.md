@@ -1,67 +1,43 @@
-#include <stdio.h>
+### ATM Cash Withdrawal System (C)
 
-int ttt = 1000, tf = 1000, tt = 1000, th = 1000;   // global stock
+## About the Project
+This project is a simple ATM Cash Withdrawal System developed using the C programming language. It allows users to withdraw money and automatically calculates the required currency notes based on the available ATM stock.
 
-void withdraw(int amount) {
-    int rs2000, rs500, rs200, rs100;
+### Features
+- Withdraw money using ₹2000, ₹500, ₹200, and ₹100 notes.
+- Automatically calculates the required number of notes.
+- Gives priority to higher denomination notes.
+- Checks available ATM cash stock before completing a transaction.
+- Restores the notes to ATM stock if a transaction fails.
+- Updates the remaining note stock after successful withdrawals.
+- Displays the total number of notes withdrawn.
+- Displays the remaining and withdrawn notes when the program ends.
+- Supports multiple withdrawal transactions.
+- Accepts withdrawal amounts in multiples of ₹100.
 
-    rs2000 = amount / 2000;
-    if (rs2000 > ttt)
-        rs2000 = ttt;
-    ttt = ttt - rs2000;
-    amount = amount - rs2000 * 2000;
+### Concepts Used
+- C Functions
+- Global Variables
+- Local Variables
+- While Loop
+- If-Else Statements
+- Break and Continue
+- Arithmetic Operators
+- Modulus Operator
+- Function Calling
+- Stock Management
 
-    rs500 = amount / 500;
-    if (rs500 > tf)
-        rs500 = tf;
-    tf = tf - rs500;
-    amount = amount - rs500 * 500;
+### How It Works
+1. The user enters the withdrawal amount.
+2. The program calculates notes in this order: ₹2000, ₹500, ₹200, and ₹100.
+3. It checks whether the required notes are available.
+4. If the transaction is successful, the ATM stock is updated.
+5. If the transaction fails, the deducted notes are returned to the stock.
+6. Enter `0` to exit and display the final stock report.
 
-    rs200 = amount / 200;
-    if (rs200 > tt)
-        rs200 = tt;
-    tt = tt - rs200;
-    amount = amount - rs200 * 200;
-
-    rs100 = amount / 100;
-    if (rs100 > th)
-        rs100 = th;
-    th = th - rs100;
-    amount = amount - rs100 * 100;
-
-    if (amount > 0) {
-        puts("Error: Transaction failed. Please try again!");
-        ttt += rs2000;   // notes wapas stock mein
-        tf += rs500;
-        tt += rs200;
-        th += rs100;
-        return;
-    }
-
-    printf("2000 x %d\n", rs2000);
-    printf("500 x %d\n", rs500);
-    printf("200 x %d\n", rs200);
-    printf("100 x %d\n", rs100);
-    printf("Total notes: %d\n", rs2000 + rs500 + rs200 + rs100);
-}
-
-int main() {
-    int amount;
-
-    while (1) {
-        printf("\nAmount dalo (band karne ke liye 0): ");
-        if (scanf("%d", &amount) != 1 || amount == 0)
-            break;
-
-        if (amount < 0 || amount % 100 != 0) {
-            puts("Sirf 100 ke multiple mein amount dalo");
-            continue;
-        }
-        withdraw(amount);
-    }
-
-    printf("\nBache notes: 2000=%d, 500=%d, 200=%d, 100=%d\n", ttt, tf, tt, th);
-    printf("Nikale notes: 2000=%d, 500=%d, 200=%d, 100=%d\n",
-           1000 - ttt, 1000 - tf, 1000 - tt, 1000 - th);
-    return 0;
-}
+### Future Improvements
+- [ ] Add better invalid input handling.
+- [ ] Add ATM balance display.
+- [ ] Add transaction history.
+- [ ] Add a maximum withdrawal limit.
+- [ ] Allow users to check available ATM cash stock.
